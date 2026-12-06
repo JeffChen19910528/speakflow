@@ -31,7 +31,7 @@
 | 💬 Conversation Drills | Multiple-choice situational questions to practice natural English responses |
 | 💡 Learning Tips | 6 science-backed language learning strategies |
 | 📊 Progress Tracking | Streak days, practice count, skill analysis, achievement badges |
-| 🌐 Offline Ready | All data stored in your browser — works without internet (except TTS) |
+| 🌐 Offline Ready | All data stays in your browser. Works offline when opened as local files; on a hosted site, lesson categories not yet opened need a connection |
 | 📱 Responsive Design | Fully adapts to mobile, tablet, and desktop screens |
 
 ---
@@ -209,10 +209,12 @@ A 4-week activity calendar showing your daily practice history.
 A: Microphone access requires HTTPS. Opening the file directly via `file://` will block mic access in Chrome. Use an HTTPS URL or start a local server:
 
 ```bash
-# Start a local server with Python
-python -m http.server 8080
+# Start a local server with Python (this machine only)
+python -m http.server 8080 --bind 127.0.0.1
 # Then open http://localhost:8080
 ```
+
+> ⚠️ Keep `--bind 127.0.0.1`. Without it the server is reachable by every device on your network, including the `.git` directory. `http.server` is for local development only.
 
 You can also use the **Live Server** extension in VS Code: right-click `index.html` → Open with Live Server.
 
@@ -249,6 +251,27 @@ A:
 **Q: Does it work on mobile?**
 
 A: Yes. SpeakFlow uses responsive design (RWD) and automatically adapts to mobile phones, tablets, and desktops of any screen size. Recommended: Chrome (Android) or Safari (iOS).
+
+---
+
+## For Developers
+
+| File | Purpose |
+|------|---------|
+| `data/lessons.js` | **Single source** of lesson content (not loaded by the page) |
+| `data/gen/` | Generated lesson index and per-category phrases — **do not edit** |
+| `store.js` | Data layer: validation, indexing, on-demand loading |
+| `recorder.js` | Microphone recording |
+| `app.js` | UI and events |
+
+After changing lessons, regenerate and verify:
+
+```bash
+node tools/build-data.js
+node tools/build-data.js --check
+```
+
+Security rules: the CSP forbids inline scripts, so wire events with `data-action`; write data to the page with `textContent` only.
 
 ---
 
