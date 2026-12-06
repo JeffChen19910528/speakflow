@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
 <title>SpeakFlow · 英文口說學習平台</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -12,23 +13,23 @@
 <!-- 手機頂部 header -->
 <div class="mob-header">
   <div class="mob-logo">Speak<span>Flow</span></div>
-  <button class="ham" id="hamBtn" onclick="toggleSidebar()" aria-label="開啟選單">
+  <button class="ham" id="hamBtn" data-action="toggle-sidebar" aria-label="開啟選單">
     <span></span><span></span><span></span>
   </button>
 </div>
-<div class="mob-overlay" id="mobOverlay" onclick="closeSidebar()"></div>
+<div class="mob-overlay" id="mobOverlay" data-action="close-sidebar"></div>
 
 <div class="shell">
 <aside class="sidebar" id="sidebar">
   <div class="logo">Speak<span>Flow</span></div>
   <nav class="snav">
     <div class="slbl">主選單</div>
-    <div class="ni on" onclick="nav('home',this)"><span class="ic">🏠</span>首頁</div>
-    <div class="ni" onclick="nav('lessons',this)"><span class="ic">📚</span>課程 <span class="nbadge" id="nb">0</span></div>
-    <div class="ni" onclick="nav('chat',this)"><span class="ic">💬</span>對話練習</div>
-    <div class="ni" onclick="nav('tips',this)"><span class="ic">💡</span>學習技巧</div>
+    <div class="ni on" data-action="nav" data-page="home"><span class="ic">🏠</span>首頁</div>
+    <div class="ni" data-action="nav" data-page="lessons"><span class="ic">📚</span>課程 <span class="nbadge" id="nb">0</span></div>
+    <div class="ni" data-action="nav" data-page="chat"><span class="ic">💬</span>對話練習</div>
+    <div class="ni" data-action="nav" data-page="tips"><span class="ic">💡</span>學習技巧</div>
     <div class="slbl">我的學習</div>
-    <div class="ni" onclick="nav('progress',this)"><span class="ic">📊</span>學習進度</div>
+    <div class="ni" data-action="nav" data-page="progress"><span class="ic">📊</span>學習進度</div>
   </nav>
   <div class="streak-box">
     <div style="font-size:1.3rem">🔥</div>
@@ -52,8 +53,8 @@
         <div class="today-ttl" id="today-ttl">載入中...</div>
         <div class="today-sub" id="today-sub"></div>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-          <button class="btn btn-p" id="today-btn" onclick="">▶ 開始今日課程</button>
-          <button class="btn btn-s" onclick="nav('lessons',document.querySelectorAll('.ni')[1])">查看所有課程</button>
+          <button class="btn btn-p" id="today-btn" data-action="open-today">▶ 開始今日課程</button>
+          <button class="btn btn-s" data-action="nav" data-page="lessons">查看所有課程</button>
         </div>
       </div>
       <div class="card" style="margin-top:1rem">
@@ -66,10 +67,10 @@
     </div>
     <div class="qa-list">
       <div style="font-size:.62rem;font-weight:700;color:var(--td);letter-spacing:.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:.2rem">// 快速進入</div>
-      <div class="qac" onclick="nav('lessons',document.querySelectorAll('.ni')[1])"><span style="font-size:1.2rem">📚</span><div><div class="qat">課程練習</div><div class="qas">選主題學習</div></div><span style="margin-left:auto;color:var(--td)">›</span></div>
-      <div class="qac" onclick="nav('chat',document.querySelectorAll('.ni')[2])"><span style="font-size:1.2rem">💬</span><div><div class="qat">對話練習</div><div class="qas">情境問答訓練</div></div><span style="margin-left:auto;color:var(--td)">›</span></div>
-      <div class="qac" onclick="nav('tips',document.querySelectorAll('.ni')[3])"><span style="font-size:1.2rem">💡</span><div><div class="qat">學習技巧</div><div class="qas">加速進步方法</div></div><span style="margin-left:auto;color:var(--td)">›</span></div>
-      <div class="qac" onclick="nav('progress',document.querySelectorAll('.ni')[4])"><span style="font-size:1.2rem">📊</span><div><div class="qat">我的進度</div><div class="qas">查看學習統計</div></div><span style="margin-left:auto;color:var(--td)">›</span></div>
+      <div class="qac" data-action="nav" data-page="lessons"><span style="font-size:1.2rem">📚</span><div><div class="qat">課程練習</div><div class="qas">選主題學習</div></div><span style="margin-left:auto;color:var(--td)">›</span></div>
+      <div class="qac" data-action="nav" data-page="chat"><span style="font-size:1.2rem">💬</span><div><div class="qat">對話練習</div><div class="qas">情境問答訓練</div></div><span style="margin-left:auto;color:var(--td)">›</span></div>
+      <div class="qac" data-action="nav" data-page="tips"><span style="font-size:1.2rem">💡</span><div><div class="qat">學習技巧</div><div class="qas">加速進步方法</div></div><span style="margin-left:auto;color:var(--td)">›</span></div>
+      <div class="qac" data-action="nav" data-page="progress"><span style="font-size:1.2rem">📊</span><div><div class="qat">我的進度</div><div class="qas">查看學習統計</div></div><span style="margin-left:auto;color:var(--td)">›</span></div>
     </div>
   </div>
 </div>
@@ -79,24 +80,25 @@
   <div id="lv-list">
     <div class="ph"><div class="pt">📚 所有課程</div><div class="ps">點選主題，開始發音練習</div></div>
     <div class="filters">
-      <button class="fb on" onclick="filterL('all',this)">全部</button>
-      <button class="fb" onclick="filterL('food',this)">🍳 食</button>
-      <button class="fb" onclick="filterL('clothing',this)">👕 衣</button>
-      <button class="fb" onclick="filterL('housing',this)">🏠 住</button>
-      <button class="fb" onclick="filterL('transportation',this)">🚇 行</button>
-      <button class="fb" onclick="filterL('education',this)">🎓 育</button>
-      <button class="fb" onclick="filterL('entertainment',this)">🎬 樂</button>
-      <button class="fb" onclick="filterL('daily',this)">🌅 日常</button>
-      <button class="fb" onclick="filterL('work',this)">💼 職場</button>
-      <button class="fb" onclick="filterL('travel',this)">✈️ 旅遊</button>
-      <button class="fb" onclick="filterL('social',this)">🤝 社交</button>
-      <button class="fb" onclick="filterL('toeic',this)">📊 多益</button>
-      <button class="fb" onclick="filterL('toefl',this)">🎓 托福</button>
+      <button class="fb on" data-action="filter" data-cat="all">全部</button>
+      <button class="fb" data-action="filter" data-cat="food">🍳 食</button>
+      <button class="fb" data-action="filter" data-cat="clothing">👕 衣</button>
+      <button class="fb" data-action="filter" data-cat="housing">🏠 住</button>
+      <button class="fb" data-action="filter" data-cat="transportation">🚇 行</button>
+      <button class="fb" data-action="filter" data-cat="education">🎓 育</button>
+      <button class="fb" data-action="filter" data-cat="entertainment">🎬 樂</button>
+      <button class="fb" data-action="filter" data-cat="daily">🌅 日常</button>
+      <button class="fb" data-action="filter" data-cat="work">💼 職場</button>
+      <button class="fb" data-action="filter" data-cat="travel">✈️ 旅遊</button>
+      <button class="fb" data-action="filter" data-cat="social">🤝 社交</button>
+      <button class="fb" data-action="filter" data-cat="toeic">📊 多益</button>
+      <button class="fb" data-action="filter" data-cat="toefl">🎓 托福</button>
     </div>
     <div class="lgrid" id="lgrid"></div>
+    <div id="lgrid-more" aria-hidden="true" style="height:1px"></div>
   </div>
   <div class="ld" id="lv-detail">
-    <button class="back" onclick="closeDetail()">← 返回課程列表</button>
+    <button class="back" data-action="close-detail">← 返回課程列表</button>
     <div class="ph" style="margin-bottom:1rem"><div class="pt" id="d-title"></div><div class="ps" id="d-sub"></div></div>
     <div class="lcgrid">
       <div>
@@ -110,11 +112,11 @@
           <div class="czh" id="c-zh"></div>
           <div class="cph" id="c-ph"></div>
         </div>
-        <button class="rbtn" id="rbtn" onclick="toggleRec()" disabled>🎤 請先選擇句子</button>
+        <button class="rbtn" id="rbtn" data-action="toggle-rec" disabled>🎤 請先選擇句子</button>
         <div class="sdisp" id="sdisp"></div>
         <div class="panel-actions">
-          <button class="btn btn-s btn-sm" style="flex:1" onclick="playNative()">🔊 聽示範</button>
-          <button class="btn btn-s btn-sm" style="flex:1" onclick="nextPhrase()">下一句 →</button>
+          <button class="btn btn-s btn-sm" style="flex:1" data-action="play-native">🔊 聽示範</button>
+          <button class="btn btn-s btn-sm" style="flex:1" data-action="next-phrase">下一句 →</button>
         </div>
       </div>
     </div>
@@ -138,7 +140,7 @@
         <div class="ctop-l"><h3 id="ct-title">對話練習</h3><p id="ct-desc">選擇左側情境開始</p></div>
         <div style="display:flex;gap:.5rem;align-items:center">
           <span style="font-size:.72rem;color:var(--tm);font-family:'JetBrains Mono',monospace" id="drill-stat">0 / 0</span>
-          <button class="btn btn-s btn-sm" onclick="restartDrill()">🔄 重新開始</button>
+          <button class="btn btn-s btn-sm" data-action="restart-drill">🔄 重新開始</button>
         </div>
       </div>
       <div class="dp-bar-wrap">
@@ -194,9 +196,11 @@
 </div>
 <div class="toast" id="toast"><span id="t-ic"></span><span id="t-msg"></span></div>
 
-<script src="data/lessons.js"></script>
+<script src="data/gen/index.js"></script>
 <script src="data/drills.js"></script>
 <script src="data/content.js"></script>
+<script src="store.js"></script>
+<script src="recorder.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
